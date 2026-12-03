@@ -1,0 +1,20 @@
+This is just an OS I'm working on, I guess.
+AI has been used for bugs and stuff, but it's not completely vibe-coded, and all decisions and architectural designs are made by me.
+
+I'll make some documentation for it one day. It's pretty limited right now.
+
+I also switched to GNU Emacs at some point so the code may look a little inconsistent. I also test on bare-metal and I don't rely on emulators like QEMU.
+You can use QEMU if you want, the Makefile has a run rule.
+
+To build it, you do need gcc, binutils, make, and xorriso.
+
+I decided to call it Miyabi, which means elegant and refined, which is what I want for this operating system.
+
+Yes, I have used AI for some parts such as code-heavy things, bug fixes, and other minor stuff, but I do make the design and decisions myself.
+If you don't like AI, I don't care. Just forget about this, I guess. Your choice if you want to use or contribute to Miyabi.
+Just like don't spam my emails and stuff, 'kay? Think before you act.
+
+This isn't really a serious project or anything, I just develop it whenever I want.
+It's not like going to be the next big Linux or something, I highly doubt this would be successful anyways.
+
+Anyways, that's all I have to say for now. Feel free to look around, contribute, bring ideas, or just mess with it!
