@@ -2,6 +2,7 @@
 #include "logger.h"
 #include "drivers/video/fb.h"
 #include "drivers/video/console.h"
+#include "lib/string.h"
 
 const char *MIYABI_VERSION = "0.1";
 
@@ -22,15 +23,41 @@ void kmain(void) {
 
   struct limine_framebuffer *fb = fbrq.response->framebuffers[0];
 
-  kprintf("Welcome to Miyabi %s!\n\n", MIYABI_VERSION);
+  /* Very obstructive banner cuz i said so */
+  set_colour(0x663399, get_bg_colour());
+  kprintf("                   ############                    \n");
+  kprintf("              #############                        \n");
+  kprintf("           ############                            \n");
+  kprintf("         ############                              \n");
+  kprintf("       ############                                \n");
+  kprintf("     #############                ###  ###         \n");
+  kprintf("    ##########################    ##    ##         \n");
+  kprintf("   ############         ###      ###    ###        \n");
+  kprintf("  #############  ##     ###     ################   \n");
+  kprintf(" #############  ###     ###    #################   \n");
+  kprintf(" ############   ###     ###   #####     ###        \n");
+  kprintf("#############   ##      ###  ######     ###        \n");
+  kprintf("#############  ###      ###  ## ###     ###        \n");
+  kprintf("#############  ###############  ###############    \n");
+  kprintf("#############         #####     ###     ###        \n");
+  kprintf("#############        ######     ###     ###        \n");
+  kprintf("#############       ### ###     ###     ###        \n");
+  kprintf(" ############     ####  ###     ###############    \n");
+  kprintf(" #############   ####   ###     ###     ###        \n");
+  kprintf("  ############# ###     ###     ###     ###        \n");
+  kprintf("   ###############      ###     ###     ###        \n");
+  kprintf("    ############        ###     ################   \n");
+  kprintf("     ############# ########     ###                \n");
+  kprintf("       ############             ###                \n");
+  kprintf("         ############                              \n");
+  kprintf("           ############                            \n");
+  kprintf("              #############                        \n");
+  kprintf("                   ############                    \n\n");
+  reset_colour();
 
-  klogf(LOG_ID, TRACE, "This is a trace message...");
-  klogf(LOG_ID, DEBUG, "This is a debug message...");
-  klogf(LOG_ID, INFO,  "This is an info message...");
-  klogf(LOG_ID, WARN,  "This is a warning message...");
-  klogf(LOG_ID, ERROR, "This is an error message...");
-  klogf(LOG_ID, FATAL, "This is a fatal error message...");
-  klogf(LOG_ID, PANIC, "This is a very bad message...");
-    
+  kprintf("Miyabi %s | Copyright (c) 2026 Luna Delanuit & contributors.\n", MIYABI_VERSION);
+  kprintf("Licensed under the GNU General Public License v3.0 or later.\n");
+  
+  klogf(LOG_ID, WARN, "Reached end of kernel; halting..."); 
   for (;;) __asm__ ("hlt");
 }
