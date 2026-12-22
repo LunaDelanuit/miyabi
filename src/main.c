@@ -3,14 +3,22 @@
 #include "drivers/video/fb.h"
 #include "drivers/video/console.h"
 #include "lib/string.h"
+#include "arch/gdt.h"
+#include "arch/idt.h"
 
 const char *MIYABI_VERSION = "0.1";
 
 /* Main kernel entry point */
 void kmain(void) {
   const char *LOG_ID = "miya | main";
-  
+
+  __asm__ ("cli");
+
+  gdt_init();
+
   fb_init();
+  
+  idt_init();
 
   if (!logger_init(TRACE)) {
     set_colour(0xFF0000, get_bg_colour());

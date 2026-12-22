@@ -1,83 +1,8 @@
 [
   {
-    "file": "src/main.c",
-    "arguments": [
-      "/usr/sbin/gcc",
-      "-std=gnu11",
-      "-O2",
-      "-Wall",
-      "-Wextra",
-      "-ffreestanding",
-      "-fno-stack-protector",
-      "-fno-pic",
-      "-fno-pie",
-      "-mno-red-zone",
-      "-mcmodel=kernel",
-      "-Isrc",
-      "-MMD",
-      "-MP",
-      "-c",
-      "src/main.c",
-      "-o",
-      "build/main.o"
-    ],
-    "directory": "/home/luna/miyabi",
-    "output": "build/main.o"
-  },
-  {
-    "file": "src/logger.c",
-    "arguments": [
-      "/usr/sbin/gcc",
-      "-std=gnu11",
-      "-O2",
-      "-Wall",
-      "-Wextra",
-      "-ffreestanding",
-      "-fno-stack-protector",
-      "-fno-pic",
-      "-fno-pie",
-      "-mno-red-zone",
-      "-mcmodel=kernel",
-      "-Isrc",
-      "-MMD",
-      "-MP",
-      "-c",
-      "src/logger.c",
-      "-o",
-      "build/logger.o"
-    ],
-    "directory": "/home/luna/miyabi",
-    "output": "build/logger.o"
-  },
-  {
-    "file": "src/drivers/video/fb.c",
-    "arguments": [
-      "/usr/sbin/gcc",
-      "-std=gnu11",
-      "-O2",
-      "-Wall",
-      "-Wextra",
-      "-ffreestanding",
-      "-fno-stack-protector",
-      "-fno-pic",
-      "-fno-pie",
-      "-mno-red-zone",
-      "-mcmodel=kernel",
-      "-Isrc",
-      "-MMD",
-      "-MP",
-      "-c",
-      "src/drivers/video/fb.c",
-      "-o",
-      "build/drivers/video/fb.o"
-    ],
-    "directory": "/home/luna/miyabi",
-    "output": "build/drivers/video/fb.o"
-  },
-  {
     "file": "src/drivers/video/console.c",
     "arguments": [
-      "/usr/sbin/gcc",
+      "/usr/bin/gcc",
       "-std=gnu11",
       "-O2",
       "-Wall",
@@ -87,6 +12,7 @@
       "-fno-pic",
       "-fno-pie",
       "-mno-red-zone",
+      "-mgeneral-regs-only",
       "-mcmodel=kernel",
       "-Isrc",
       "-MMD",
@@ -96,13 +22,13 @@
       "-o",
       "build/drivers/video/console.o"
     ],
-    "directory": "/home/luna/miyabi",
+    "directory": "/home/luna/projects/miyabi",
     "output": "build/drivers/video/console.o"
   },
   {
     "file": "src/drivers/video/font.c",
     "arguments": [
-      "/usr/sbin/gcc",
+      "/usr/bin/gcc",
       "-std=gnu11",
       "-O2",
       "-Wall",
@@ -112,6 +38,7 @@
       "-fno-pic",
       "-fno-pie",
       "-mno-red-zone",
+      "-mgeneral-regs-only",
       "-mcmodel=kernel",
       "-Isrc",
       "-MMD",
@@ -121,7 +48,176 @@
       "-o",
       "build/drivers/video/font.o"
     ],
-    "directory": "/home/luna/miyabi",
+    "directory": "/home/luna/projects/miyabi",
     "output": "build/drivers/video/font.o"
+  },
+  {
+    "file": "src/drivers/video/fb.c",
+    "arguments": [
+      "/usr/bin/gcc",
+      "-std=gnu11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-ffreestanding",
+      "-fno-stack-protector",
+      "-fno-pic",
+      "-fno-pie",
+      "-mno-red-zone",
+      "-mgeneral-regs-only",
+      "-mcmodel=kernel",
+      "-Isrc",
+      "-MMD",
+      "-MP",
+      "-c",
+      "src/drivers/video/fb.c",
+      "-o",
+      "build/drivers/video/fb.o"
+    ],
+    "directory": "/home/luna/projects/miyabi",
+    "output": "build/drivers/video/fb.o"
+  },
+  {
+    "file": "src/arch/idt.c",
+    "arguments": [
+      "/usr/bin/gcc",
+      "-std=gnu11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-ffreestanding",
+      "-fno-stack-protector",
+      "-fno-pic",
+      "-fno-pie",
+      "-mno-red-zone",
+      "-mgeneral-regs-only",
+      "-mcmodel=kernel",
+      "-Isrc",
+      "-MMD",
+      "-MP",
+      "-c",
+      "src/arch/idt.c",
+      "-o",
+      "build/arch/idt.o"
+    ],
+    "directory": "/home/luna/projects/miyabi",
+    "output": "build/arch/idt.o"
+  },
+  {
+    "file": "src/arch/gdt.c",
+    "arguments": [
+      "/usr/bin/gcc",
+      "-std=gnu11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-ffreestanding",
+      "-fno-stack-protector",
+      "-fno-pic",
+      "-fno-pie",
+      "-mno-red-zone",
+      "-mgeneral-regs-only",
+      "-mcmodel=kernel",
+      "-Isrc",
+      "-MMD",
+      "-MP",
+      "-c",
+      "src/arch/gdt.c",
+      "-o",
+      "build/arch/gdt.o"
+    ],
+    "directory": "/home/luna/projects/miyabi",
+    "output": "build/arch/gdt.o"
+  },
+  {
+    "file": "src/logger.c",
+    "arguments": [
+      "/usr/bin/gcc",
+      "-std=gnu11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-ffreestanding",
+      "-fno-stack-protector",
+      "-fno-pic",
+      "-fno-pie",
+      "-mno-red-zone",
+      "-mgeneral-regs-only",
+      "-mcmodel=kernel",
+      "-Isrc",
+      "-MMD",
+      "-MP",
+      "-c",
+      "src/logger.c",
+      "-o",
+      "build/logger.o"
+    ],
+    "directory": "/home/luna/projects/miyabi",
+    "output": "build/logger.o"
+  },
+  {
+    "file": "src/main.c",
+    "arguments": [
+      "/usr/bin/gcc",
+      "-std=gnu11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-ffreestanding",
+      "-fno-stack-protector",
+      "-fno-pic",
+      "-fno-pie",
+      "-mno-red-zone",
+      "-mgeneral-regs-only",
+      "-mcmodel=kernel",
+      "-Isrc",
+      "-MMD",
+      "-MP",
+      "-c",
+      "src/main.c",
+      "-o",
+      "build/main.o"
+    ],
+    "directory": "/home/luna/projects/miyabi",
+    "output": "build/main.o"
+  },
+  {
+    "file": "src/arch/isr.asm",
+    "arguments": [
+      "/usr/bin/nasm",
+      "-f",
+      "elf64",
+      "src/arch/isr.asm",
+      "-o",
+      "build/arch/isr_asm.o"
+    ],
+    "directory": "/home/luna/projects/miyabi",
+    "output": "build/arch/isr_asm.o"
+  },
+  {
+    "file": "src/arch/gdt.asm",
+    "arguments": [
+      "/usr/bin/nasm",
+      "-f",
+      "elf64",
+      "src/arch/gdt.asm",
+      "-o",
+      "build/arch/gdt_asm.o"
+    ],
+    "directory": "/home/luna/projects/miyabi",
+    "output": "build/arch/gdt_asm.o"
+  },
+  {
+    "file": "src/arch/idt.asm",
+    "arguments": [
+      "/usr/bin/nasm",
+      "-f",
+      "elf64",
+      "src/arch/idt.asm",
+      "-o",
+      "build/arch/idt_asm.o"
+    ],
+    "directory": "/home/luna/projects/miyabi",
+    "output": "build/arch/idt_asm.o"
   }
 ]

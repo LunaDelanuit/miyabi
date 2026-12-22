@@ -3,10 +3,13 @@ AI has been used for bugs and stuff, but it's not completely vibe-coded, and all
 
 I'll make some documentation for it one day. It's pretty limited right now.
 
-I also switched to GNU Emacs at some point so the code may look a little inconsistent. I also test on bare-metal and I don't rely on emulators like QEMU.
-You can use QEMU if you want, the Makefile has a run rule.
+I also switched to GNU Emacs at some point so the code may look a little inconsistent. I started using QEMU more often but I'll still test on
+real hardware from time to time. It's really important.
 
-To build it, you do need gcc, binutils, make, and xorriso.
+Note for contributors; when adding, removing, or moving source files, it is important to use "bear -- make" when building, so that some IDEs
+that like to use clangd can understand how the project is built.
+
+To build it, you do need gcc, nasm, binutils, make, and xorriso.
 
 I decided to call it Miyabi, which means elegant and refined, which is what I want for this operating system.
 
