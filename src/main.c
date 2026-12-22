@@ -65,6 +65,10 @@ void kmain(void) {
 
   kprintf("Miyabi %s | Copyright (c) 2026 Luna Delanuit & contributors.\n", MIYABI_VERSION);
   kprintf("Licensed under the GNU General Public License v3.0 or later.\n");
+
+  for (int i = 0;; i++) {
+    kprintf("%i\n", i);
+  }
   
   klogf(LOG_ID, WARN, "Reached end of kernel; halting..."); 
   for (;;) __asm__ ("hlt");

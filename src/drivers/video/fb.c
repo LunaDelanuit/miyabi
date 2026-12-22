@@ -1,5 +1,8 @@
 #include "fb.h"
 #include "miyabi.h"
+#include "lib/string.h"
+#include "font.h"
+#include "console.h"
 
 /* Request the Limine framebuffer */
 __attribute__((used, section(".limine_requests")))
@@ -28,6 +31,19 @@ void fb_init(void) {
 
     /* Reset colours just in case colours are not what we want at boot */
     reset_colour();
+}
+
+/* Copy pixels to one location from another */
+void fb_copy_pixel(uint32_t dst_x, uint32_t dst_y, uint32_t src_x, uint32_t src_y) {
+  if (!fb) return;
+
+  if (dst_x >= fb->width || dst_y >= fb->height || src_x >= fb->width || src_y >= fb->height) return;
+
+  uint32_t *dst = (uint32_t *)((uint8_t *)fb->address + dst_y * fb->pitch + dst_x * sizeof(uint32_t));
+
+  uint32_t *src = (uint32_t *)((uint8_t *)fb->address + src_y * fb->pitch + src_x * sizeof(uint32_t));
+
+  *dst = *src;
 }
 
 /* Draw a pixel at a specific point */
@@ -86,3 +102,23 @@ uint32_t fb_get_width(void) {
 uint32_t fb_get_height(void) {
     return fb ? fb->height : 0;
 }
+
+/* Scroll the framebuffer one line down */
+void scroll(void) {
+  uint32_t width = fb_get_width();
+  uint32_t height = fb_get_height();
+  uint32_t bg = get_bg_colour();
+  uint32_t cur_y = get_cur_y();
+
+  /* Move framebuffer contents upward by one character */
+  memmove(fb->address, (uint8_t *)fb->address + FONT_HEIGHT * fb->pitch, (fb->height - FONT_HEIGHT) * fb->pitch);
+  /* Note; currently scrolling is EXTREMELY slow.
+     We will add a backbuffer once we can reliably allocate memory. */
+
+  for (uint32_t y = height - FONT_HEIGHT; y < height; y++) {
+    for (uint32_t x = 0; x < fb_get_width(); x++) {
+       draw_pixel(x, y, bg);
+     }
+   }
+
+  set_cursor(get_cur_x(), height - FONT_HEIGHT);}

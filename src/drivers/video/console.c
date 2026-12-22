@@ -52,7 +52,6 @@ static int emit_unsigned(uint64_t val, unsigned int base, int uppercase) {
   return count;
 }
 
-
 /* Draw a single character at cursor position */
 static void draw_char(unsigned char c) {
     if (c >= 128) {
@@ -69,9 +68,8 @@ static void draw_char(unsigned char c) {
         Check cursor y dimensions; if exceeds framebuffer height, continue on new line.
         Eventually we will want to scroll all the characters up a line
     */
-    if (cur_y + FONT_HEIGHT > fb_get_width()) {
-        return;
-        /*TODO: implement scrolling */
+    if (cur_y + FONT_HEIGHT > fb_get_height()) {
+      scroll();
     }
 
     uint32_t fg = get_fg_colour();

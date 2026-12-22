@@ -39,4 +39,21 @@ static inline void *memset(void *ptr, int val, size_t num) {
   return ptr;
 }
 
+static inline void *memmove(void *dst, const void *src, size_t num) {
+  unsigned char *d = dst;
+  const unsigned char *s = src;
+
+  if (d < s) {
+    for (size_t i = 0; i < num; i++) {
+      d[i] = s[i];
+    }
+  } else if (d > s) {
+    for (size_t i = num; i > 0; i--) {
+      d[i - 1] = s[i - 1];
+    }
+  }
+
+  return dst;
+}
+
 #endif
